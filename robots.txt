@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://darskod.github.io/sitemap.xml

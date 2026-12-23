@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>darskod: natijalar köçirilmoqda</title>
+<script>
+/* Eski manzildagi natijalarni (localStorage) yangi manzilga olib ötadi.
+   Ma'lumot URL ning # qismida keladi, serverga yuborilmaydi. */
+(function () {
+  var SITES = {
+    python: ['pyuz-progress-v1', 'pyuz-theme'],
+    ingliz: ['ingliz-tili:v1'],
+    c: ['prog_c_game_state_v1', 'prog_theme', 'prog_learned_v1', 'prog_playground_v1'],
+    ds: ['kiut_dsa_theme', 'kiut_dsa_theory_panel']
+  };
+  var FROM = /^https:\/\/(khumoyunsaydullayev\.github\.io|kiut-programming\.netlify\.app|dsa-learnvisualizer\.netlify\.app)\//;
+  var next = '/';
+  try {
+    var b = location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/');
+    var bytes = Uint8Array.from(atob(b), function (ch) { return ch.charCodeAt(0); });
+    var m = JSON.parse(new TextDecoder().decode(bytes));
+    if (Object.prototype.hasOwnProperty.call(SITES, m.to)) {
+      next = '/' + m.to + '/' + (typeof m.hash === 'string' && m.hash.charAt(0) === '#' ? m.hash : '');
+      // Faqat öz eski saytlarimizdan kelgan ma'lumot qabul qilinadi
+      if (FROM.test(document.referrer)) SITES[m.to].forEach(function (k) {
+        var v = m.data && m.data[k], old = localStorage.getItem(k);
+        if (typeof v === 'string' && (old === null || v.length > old.length)) localStorage.setItem(k, v);
+      });
+    }
+  } catch (e) {}
+  location.replace(next);
+})();
+</script>
+</head>
+<body><p><a href="/">darskod</a> ga ötiş</p></body>
+</html>
