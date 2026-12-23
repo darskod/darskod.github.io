@@ -26,8 +26,10 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&display=swap">
-<link rel="stylesheet" href="style.css?v=202612231425">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..800&family=Caveat:wght@500..700&display=swap"></noscript>
+<link rel="stylesheet" href="style.css?v=202612231506">
+<link rel="stylesheet" href="ikon.css?v=202612231506">
 </head>
 <body>
 <div class="page">
@@ -50,6 +52,7 @@
     <ol class="toc">
       <li style="--mark:var(--mark-py)">
         <a href="/python/">
+          <span class="cube" data-ik="terminal"></span>
           <span class="name"><mark>Python</mark></span>
           <span class="about">Noldan GUI, ma'lumotlar bazasi va testlaşgaça. Kod brauzerning özida işlaydi.</span>
           <span class="count">15 bob, 108 dars</span>
@@ -58,6 +61,7 @@
       </li>
       <li style="--mark:var(--mark-c)">
         <a href="/c/">
+          <span class="cube" data-ik="code"></span>
           <span class="name"><mark>C va C++</mark></span>
           <span class="about">Sanoq sistemalaridan OOP va STL gaça. Onlayn kompilyator va Quiz Arena bilan.</span>
           <span class="count">21 modul</span>
@@ -65,13 +69,15 @@
       </li>
       <li style="--mark:var(--mark-ds)">
         <a href="/ds/">
+          <span class="cube" data-ik="graph"></span>
           <span class="name"><mark>Data Structures</mark></span>
           <span class="about">Röyxat, stek, daraxt, saralaş va graflar qadam-baqadam körinadi. Ma'ruzalarni ham yuklab olasiz.</span>
-          <span class="count">10 mavzu</span>
+          <span class="count">10 bölim, 40 mavzu</span>
         </a>
       </li>
       <li style="--mark:var(--mark-en)">
         <a href="/ingliz/">
+          <span class="cube" data-ik="speech"></span>
           <span class="name"><mark>Ingliz tili</mark></span>
           <span class="about">A1 dan B1 gaça: grammatika, luğat, talaffuz va kundalik iboralar.</span>
           <span class="count">38 dars, 423 söz</span>
@@ -91,6 +97,8 @@
     </nav>
   </footer>
 </div>
+<script src="ikon.js?v=202612231506"></script>
+<script>document.querySelectorAll("[data-ik]").forEach(function (e) { e.innerHTML = Ikon.cube(e.dataset.ik, 38); });</script>
 <script>
 (function () {
   var root = document.documentElement;
